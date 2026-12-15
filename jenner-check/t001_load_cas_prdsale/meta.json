@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_load_cas_prdsale",
+  "source_file": "Data-Management/scripts/080_load_CAS.sas",
+  "source_blob_sha": "40baea5651ab0c0ae34eeae6541fbade2b6b2e2c",
+  "source_commit": "534f31f41302ad3f3bfa020816cea48cb278083e",
+  "notes": "CAS session start, prdsale save to a BASE libname, session terminate; &sysuserid set to a fixed id and libname path redirected to the bundle directory; the CASUTIL steps are not part of this bundle"
+}

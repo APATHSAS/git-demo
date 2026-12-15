@@ -1,0 +1,39 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          cas casauto sessopts=(caslib=casuser metrics=true);
+NOTE: 'CASLIB' is now casuser for session CASAUTO.
+NOTE: 'METRICS' is now TRUE for session CASAUTO.
+NOTE: The session CASAUTO was started in this process. The UUID is 0a8693ea-e260-43b2-8ac4-90b1d140c188. The default CASLIB is CASUSER.
+NOTE: CAS sessions are emulated locally in this process; no CAS server is contacted and no data leaves this machine.
+5
+6          %let gateuserid=demo ;
+7          %put My Userid is: &gateuserid ;
+My Userid is: demo
+8          options msglevel=i ;
+NOTE: Option MSGLEVEL changed to I.
+9
+10         /* assign a BASE SAS libname */
+11         libname indata ".";
+NOTE: Libref INDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d0303f6610574eb6aeb70ac759b5c7ac
+12
+13         /* save .sas7bdat file under user’s home directory */
+14         data indata.prdsale(replace=yes);
+15         set sashelp.prdsale ;
+16         run;
+
+NOTE: There were 100 observations read from the data set SASHELP.PRDSALE.
+NOTE: The data set INDATA.PRDSALE has 100 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+17
+18         cas casauto terminate;
+NOTE: Deletion of the session CASAUTO was successful.
+NOTE: The default CAS session CASAUTO identified by SAS option SESSREF= was terminated. Use the OPTIONS statement to set the SESSREF= option to an active session.
+NOTE: Request to TERMINATE completed for session CASAUTO.
